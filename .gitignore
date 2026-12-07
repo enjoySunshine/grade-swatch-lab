@@ -1,0 +1,16 @@
+*.sublime-workspace
+.DS_Store
+build/
+bundled/
+node_modules
+*.log
+.nyc_output/
+coverage/
+yarn-error.log
+
+# Website
+www/
+.env
+.env.*
+*.pem
+credentials.json
