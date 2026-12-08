@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>调色台 · grade-swatch-lab · 晚间访谈片头</title>
+	<link rel="stylesheet" href="grade-swatch/stylesheet.css" />
+	<style>
+		:root {
+			--ink: #14161f;
+			--panel: #1d2130;
+			--panel-2: #252a3d;
+			--line: #343a52;
+			--text: #eef1ff;
+			--muted: #9aa3c7;
+			--accent: #7c8cff;
+			--ok: #46d18a;
+			--bad: #ff6b6b;
+			--night: linear-gradient(180deg, #0b1026 0%, #1b2347 55%, #2c2a55 100%);
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+			color: var(--text);
+			background: var(--night);
+		}
+		header.console-head {
+			padding: 22px 28px 14px;
+			border-bottom: 1px solid var(--line);
+			background: rgba(10, 13, 30, 0.55);
+			backdrop-filter: blur(6px);
+		}
+		header.console-head h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 2px; }
+		header.console-head p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+		.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+		button, .btn {
+			font: inherit;
+			font-size: 13px;
+			color: var(--text);
+			background: var(--panel-2);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			padding: 7px 14px;
+			cursor: pointer;
+		}
+		button:hover { border-color: var(--accent); }
+		button.primary { background: #3a46a8; border-color: #5563d6; }
+		main { padding: 22px 28px 48px; max-width: 1280px; margin: 0 auto; }
+		.legend {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+			margin-bottom: 18px;
+		}
+		.legend .lane {
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			background: rgba(29, 33, 48, 0.82);
+			padding: 12px 16px;
+			font-size: 13px;
+			color: var(--muted);
+			line-height: 1.7;
+		}
+		.legend .lane strong { color: var(--text); font-size: 14px; }
+		.card {
+			display: grid;
+			grid-template-columns: minmax(260px, 1.15fr) minmax(220px, 0.9fr) minmax(300px, 1.25fr);
+			gap: 18px;
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			background: rgba(29, 33, 48, 0.9);
+			padding: 18px;
+			margin-bottom: 20px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+		}
+		.card h2 { margin: 0 0 4px; font-size: 17px; }
+		.card .role { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+		.cell { min-width: 0; }
+		.cell-label {
+			font-size: 12px;
+			letter-spacing: 1px;
+			color: var(--accent);
+			text-transform: uppercase;
+			margin-bottom: 8px;
+		}
+		.swatch {
+			width: 100%;
+			height: 96px;
+			border-radius: 12px;
+			border: 1px solid rgba(255, 255, 255, 0.18);
+			box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0,0,0,.35);
+		}
+		.swatch.gradient-tall { height: 110px; }
+		code.stylesheet-line, code.export-line {
+			display: block;
+			margin-top: 10px;
+			padding: 9px 11px;
+			border-radius: 8px;
+			background: #10131f;
+			border: 1px solid var(--line);
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 12px;
+			line-height: 1.6;
+			word-break: break-all;
+			white-space: pre-wrap;
+			color: #cdd6ff;
+		}
+		.controls .control { margin-bottom: 14px; }
+		.controls label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+		.controls output { color: var(--text); font-variant-numeric: tabular-nums; }
+		input[type="range"] { width: 100%; accent-color: var(--accent); }
+		.export-canvas-wrap { display: flex; gap: 12px; align-items: stretch; }
+		canvas.swatch-canvas {
+			width: 100%;
+			height: 96px;
+			border-radius: 12px;
+			border: 1px solid rgba(255, 255, 255, 0.18);
+			background:
+				repeating-conic-gradient(#2a2f45 0% 25%, #22263a 0% 50%) 0 0 / 16px 16px;
+		}
+		.midpoint-block {
+			width: 84px;
+			flex: 0 0 84px;
+			border-radius: 12px;
+			border: 1px solid rgba(255,255,255,.2);
+			position: relative;
+		}
+		.midpoint-block canvas { width: 100%; height: 100%; border-radius: 12px; display: block; }
+		.export-lines { margin-top: 10px; }
+		.match { display: inline-block; margin-top: 8px; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+		.match.ok { color: #06281a; background: var(--ok); }
+		.match.bad { color: #3a0d0d; background: var(--bad); }
+		.match.na { color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); }
+		.report {
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			background: rgba(16, 19, 31, 0.92);
+			padding: 18px 20px;
+		}
+		.report h2 { margin: 0 0 12px; font-size: 17px; }
+		.report pre {
+			margin: 0;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 13px;
+			line-height: 1.8;
+			white-space: pre-wrap;
+			word-break: break-all;
+			color: #dfe5ff;
+		}
+		.report .ok-line { color: var(--ok); }
+		footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 0 30px; line-height: 1.8; }
+		@media (max-width: 980px) {
+			.card { grid-template-columns: 1fr; }
+			.legend { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<header class="console-head">
+		<h1>调色台 · grade-swatch-lab</h1>
+		<p>晚间访谈片头 · 字幕条压在城市夜景上。左边第三格起的三张上屏卡片：左栏读浏览器样式表里的原生 <code>color-mix()</code> / 渐变；右栏走仓库调色脚本（culori）导出的 oklch 色号与画布块。</p>
+		<div class="toolbar">
+			<button id="btn-reset" type="button">恢复调色单原比例</button>
+			<button id="btn-download-css" class="primary" type="button">下载写回的样式表</button>
+			<button id="btn-copy-report" type="button">复制导出色号</button>
+			<span id="status" role="status" style="color:var(--muted);font-size:12px;"></span>
+		</div>
+	</header>
+
+	<main>
+		<section class="legend" aria-label="栏位说明">
+			<div class="lane">
+				<strong>左栏 · 浏览器预览</strong><br />
+				直接套用样式表中写回的混合语句，由浏览器按 CSS Color 4 求值，是对色基准。
+			</div>
+			<div class="lane">
+				<strong>右栏 · 脚本导出 + 画布</strong><br />
+				由 <code>grade-swatch/grade-swatch.mjs</code>（与 <code>scripts/grade-swatch-export.mjs</code> 同一套逻辑）计算，画布块与 oklch / 十六进制色号同源。
+			</div>
+		</section>
+
+		<div id="card-list"><!-- 卡片由 grade-swatch/console.js 渲染 --></div>
+
+		<section class="report" aria-label="导出色号">
+			<h2>导出的色号（场记核对页）</h2>
+			<pre id="export-report">正在读取调色单…</pre>
+		</section>
+	</main>
+
+	<footer>
+		色号核对规则：oklch 那一行与十六进制指向同一块颜色，三张卡片即过。<br />
+		启动本地调色台：<code>npm run console</code>（node scripts/serve-console.mjs），导出脚本：<code>npm run grade</code>。
+	</footer>
+
+	<script type="module" src="grade-swatch/console.js"></script>
+</body>
+</html>

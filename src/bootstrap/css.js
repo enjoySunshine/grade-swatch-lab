@@ -16,7 +16,10 @@ import modeRec2020 from '../rec2020/definition.js';
 import modeRgb from '../rgb/definition.js';
 import modeXyz50 from '../xyz50/definition.js';
 import modeXyz65 from '../xyz65/definition.js';
-import { useMode } from '../modes.js';
+import { useMode, useParser } from '../modes.js';
+import colorMixParser from '../color-mix/parseColorMix.js';
+
+useParser(colorMixParser);
 
 export const a98 = useMode(modeA98);
 export const hsl = useMode(modeHsl);

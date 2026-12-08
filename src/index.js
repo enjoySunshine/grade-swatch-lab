@@ -29,7 +29,12 @@ import modeXyb from './xyb/definition.js';
 import modeXyz50 from './xyz50/definition.js';
 import modeXyz65 from './xyz65/definition.js';
 import modeYiq from './yiq/definition.js';
-import { useMode } from './modes.js';
+import { useMode, useParser } from './modes.js';
+import colorMixParser from './color-mix/parseColorMix.js';
+
+// color-mix() support: `parse('color-mix(in oklch, red 40%, blue)')`
+// evaluates to the mixed color, just like the browser stylesheet engine.
+useParser(colorMixParser);
 
 export { default as converter } from './converter.js';
 

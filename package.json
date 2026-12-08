@@ -58,6 +58,9 @@
   "scripts": {
     "prepare": "git config core.hooksPath .git-hooks",
     "test": "node --test 'test/**/*.test.js'",
+    "grade": "node scripts/grade-swatch-export.mjs --check",
+    "grade:write": "node scripts/grade-swatch-export.mjs",
+    "console": "node scripts/serve-console.mjs",
     "start": "npx esbuild --servedir=.",
     "build": "node build.js",
     "benchmark": "node benchmark/index.js",

@@ -1,0 +1,29 @@
+/*
+ * grade-swatch-lab · 调色台样式表
+ * 由 grade-swatch/grade-swatch.mjs 从 grade-swatch/sheet.json 生成，
+ * 也可运行 `npm run grade`（node scripts/grade-swatch-export.mjs）写回。
+ * 混合比例以调色单为准；左边预览直接使用这里的 color-mix()/gradient。
+ */
+:root {
+	--grade-title-main: color-mix(in oklch, red 40%, blue);
+	--grade-title-main-opacity: 1;
+	--grade-guest-nameplate: color-mix(in oklch, #e23d28 25%, #1d4e89 75%);
+	--grade-guest-nameplate-opacity: 1;
+	--grade-night-gradient: linear-gradient(in oklch shorter hue, oklch(0.7 0.1 350) 0%, oklch(0.7 0.1 10) 100%);
+	--grade-night-gradient-opacity: 1;
+}
+
+.grade-preview-swatch[data-card-id="title-main"] {
+	background: var(--grade-title-main);
+	opacity: var(--grade-title-main-opacity);
+}
+
+.grade-preview-swatch[data-card-id="guest-nameplate"] {
+	background: var(--grade-guest-nameplate);
+	opacity: var(--grade-guest-nameplate-opacity);
+}
+
+.grade-preview-swatch[data-card-id="night-gradient"] {
+	background: var(--grade-night-gradient);
+	opacity: var(--grade-night-gradient-opacity);
+}

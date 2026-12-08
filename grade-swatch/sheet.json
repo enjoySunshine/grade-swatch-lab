@@ -1,0 +1,78 @@
+{
+	"lab": "grade-swatch-lab",
+	"title": "晚间访谈片头 · 今天上屏的三张卡片",
+	"version": 3,
+	"stylesheet": "grade-swatch/stylesheet.css",
+	"cards": [
+		{
+			"id": "title-main",
+			"index": 1,
+			"name": "片头主色",
+			"role": "片头主色",
+			"kind": "mix",
+			"space": "oklch",
+			"hueInterpolation": "shorter",
+			"items": [
+				{ "color": "red", "percentage": 40 },
+				{ "color": "blue", "percentage": null }
+			],
+			"expression": "color-mix(in oklch, red 40%, blue)",
+			"opacity": 1,
+			"expected": {
+				"oklch": "oklch(0.5223903764732266 0.2910019547028352 -45.87523431832693)",
+				"hex": "#a300d9"
+			},
+			"note": "样式表原句：color-mix(in oklch, red 40%, blue)；省略比例的 blue 取剩余 60%。"
+		},
+		{
+			"id": "guest-nameplate",
+			"index": 2,
+			"name": "嘉宾名牌",
+			"role": "嘉宾名牌",
+			"kind": "mix",
+			"space": "oklch",
+			"hueInterpolation": "shorter",
+			"items": [
+				{ "color": "#e23d28", "percentage": 25 },
+				{ "color": "#1d4e89", "percentage": 75 }
+			],
+			"expression": "color-mix(in oklch, #e23d28 25%, #1d4e89 75%)",
+			"opacity": 1,
+			"expected": {
+				"oklch": "oklch(0.46887161620146167 0.13462244590259953 -70.96687250834637)",
+				"hex": "#5a49a0"
+			},
+			"note": "墨色 #e23d28 占四分之一，底 #1d4e89 占四分之三，混合空间 oklch。"
+		},
+		{
+			"id": "night-gradient",
+			"index": 3,
+			"name": "夜景渐变",
+			"role": "城市夜景字幕条渐变",
+			"kind": "gradient",
+			"space": "oklch",
+			"hueInterpolation": "shorter",
+			"stops": [
+				{ "color": "oklch(0.7 0.1 350)", "position": 0 },
+				{ "color": "oklch(0.7 0.1 10)", "position": 1 }
+			],
+			"midpoint": 0.5,
+			"items": [
+				{ "color": "oklch(0.7 0.1 350)", "percentage": 50 },
+				{ "color": "oklch(0.7 0.1 10)", "percentage": 50 }
+			],
+			"expression": "color-mix(in oklch, oklch(0.7 0.1 350) 50%, oklch(0.7 0.1 10) 50%)",
+			"gradientExpression": "linear-gradient(in oklch shorter hue, oklch(0.7 0.1 350) 0%, oklch(0.7 0.1 10) 100%)",
+			"opacity": 1,
+			"expected": {
+				"oklch": "oklch(0.7 0.1 360)",
+				"hex": "#d2849c"
+			},
+			"endpoint": {
+				"oklch": "oklch(0.7 0.1 10)",
+				"rule": "渐变走到尽头色相回到 10 度这一侧；解包插值末端的 370 与 10 同色，但写回色号必须是 10。"
+			},
+			"note": "色相 350→10 走短弧经过 0/360，中点落在 360（即 0），不能绕到 180。"
+		}
+	]
+}
